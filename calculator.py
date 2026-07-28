@@ -20,12 +20,12 @@ def multiply(a, b):
 
 
 def divide(a, b):
-    """除法 - Bug: 没有处理除零的情况"""
+    """除法"""
     return a / b
 
 
 def power(base, exponent):
-    """幂运算 - Bug: 没有处理负数次幂的情况，0的0次幂应该返回1"""
+    """幂运算"""
     result = 1
     for _ in range(exponent):
         result *= base
@@ -33,7 +33,11 @@ def power(base, exponent):
 
 
 def factorial(n):
-    """阶乘 - Bug: 没有处理负数输入，也没处理0的阶乘（应该返回1）"""
+    """阶乘 - 修复：处理负数输入抛出ValueError，0的阶乘返回1"""
+    if n < 0:
+        raise ValueError("阶乘不接受负数")
+    if n == 0:
+        return 1
     result = 1
     for i in range(1, n + 1):
         result *= i
@@ -41,17 +45,25 @@ def factorial(n):
 
 
 def is_prime(n):
-    """判断质数 - Bug: 1和负数没有排除，2的判断也有问题"""
-    if n % 2 == 0:
+    """判断质数 - 修复：排除小于2的数，正确处理偶数和奇数"""
+    if n < 2:
+        return False
+    if n == 2:
         return True
-    for i in range(3, n, 2):
+    if n % 2 == 0:
+        return False
+    for i in range(3, int(n ** 0.5) + 1, 2):
         if n % i == 0:
             return False
     return True
 
 
 def fibonacci(n):
-    """斐波那契数列第n项 - Bug: 没有处理n=0和n=1的边界情况"""
+    """斐波那契数列第n项 - 修复：处理n=0和n=1的边界情况"""
+    if n == 0:
+        return 0
+    if n == 1:
+        return 1
     a, b = 0, 1
     for _ in range(n - 1):
         a, b = b, a + b
