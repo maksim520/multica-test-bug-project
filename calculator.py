@@ -41,10 +41,14 @@ def factorial(n):
 
 
 def is_prime(n):
-    """判断质数 - Bug: 1和负数没有排除，2的判断也有问题"""
-    if n % 2 == 0:
+    """判断质数：n <= 1 不是质数，2 是质数，其余偶数不是质数"""
+    if n <= 1:
+        return False
+    if n == 2:
         return True
-    for i in range(3, n, 2):
+    if n % 2 == 0:
+        return False
+    for i in range(3, int(n ** 0.5) + 1, 2):
         if n % i == 0:
             return False
     return True

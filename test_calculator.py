@@ -68,8 +68,12 @@ class TestIsPrime:
         """2是质数 - 这个会失败"""
         assert is_prime(2) == True
 
+    def test_is_prime_0(self):
+        """0不是质数"""
+        assert is_prime(0) == False
+
     def test_is_prime_1(self):
-        """1不是质数 - 这个会失败"""
+        """1不是质数"""
         assert is_prime(1) == False
 
     def test_is_prime_7(self):
