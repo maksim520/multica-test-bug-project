@@ -89,5 +89,11 @@ class TestFibonacci:
         """fibonacci(1)应该是1 - 这个会失败"""
         assert fibonacci(1) == 1
 
+    def test_fibonacci_5(self):
+        assert fibonacci(5) == 5
+
     def test_fibonacci_6(self):
         assert fibonacci(6) == 8
+
+    def test_fibonacci_10(self):
+        assert fibonacci(10) == 55

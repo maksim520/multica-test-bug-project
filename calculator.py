@@ -51,7 +51,13 @@ def is_prime(n):
 
 
 def fibonacci(n):
-    """斐波那契数列第n项 - Bug: 没有处理n=0和n=1的边界情况"""
+    """斐波那契数列第n项（0-indexed: fib(0)=0, fib(1)=1）"""
+    if n < 0:
+        raise ValueError("n must be non-negative")
+    if n == 0:
+        return 0
+    if n == 1:
+        return 1
     a, b = 0, 1
     for _ in range(n - 1):
         a, b = b, a + b
